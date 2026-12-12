@@ -3,7 +3,7 @@
 #include <filesystem>
 
 TEST_CASE("ResourceManager font management", "[ResourceManager]") {
-    ResourceManager resourceManager;
+    TicTacToe::ResourceManager resourceManager;
 
     SECTION("Caching: Calling getFont twice with the same path returns the same reference") {
         std::filesystem::path fontPath = "test_font.ttf";

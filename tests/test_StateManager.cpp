@@ -31,7 +31,7 @@ public:
 TEST_CASE("StateManager operations and lifecycle", "[StateManager]") {
     sf::RenderWindow window;
     StateManager stateManager;
-    ResourceManager resourceManager;
+    TicTacToe::ResourceManager resourceManager;
     StateArguments stateArgs{ window, stateManager, resourceManager };
 
     SECTION("Operations on empty StateManager do not crash") {

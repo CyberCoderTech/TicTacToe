@@ -8,7 +8,7 @@ int main() {
 	window.setFramerateLimit(60);
 
 	StateManager manager;
-	ResourceManager rsManager;
+	TicTacToe::ResourceManager rsManager;
 
 	StateArguments stateArguments {
 		window,

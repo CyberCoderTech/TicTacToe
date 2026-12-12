@@ -1,14 +1,14 @@
 #pragma once
 
 #include<SFML/Graphics.hpp>
+#include"ResourceManager.hpp"
 
 class StateManager;
-class ResourceManager;
 
 struct StateArguments {
 	sf::RenderWindow& window;
 	StateManager& stateManager;
-	ResourceManager& resourceManager;
+	TicTacToe::ResourceManager& resourceManager;
 };
 
 class IState {
