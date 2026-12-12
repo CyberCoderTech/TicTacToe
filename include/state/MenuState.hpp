@@ -3,17 +3,21 @@
 #include"IState.hpp"
 #include"ui/Button.hpp"
 
-class MenuState:public IState
-{
-public:
-	MenuState(StateArguments& argState);
-	~MenuState() = default;
+namespace TicTacToe::State{
 
-	void HandleEvent(sf::Event& event)override;
-	void Update(sf::Time dt) override;
-	void DrawState() override;
+	class MenuState:public IState
+	{
+	public:
+		MenuState(StateArguments& argState);
+		~MenuState() = default;
 
-private:
-	Button exit, runGame;
-};
+		void HandleEvent(sf::Event& event)override;
+		void Update(sf::Time dt) override;
+		void DrawState() override;
+
+	private:
+		Button exit, runGame;
+	};
+
+}
 

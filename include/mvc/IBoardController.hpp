@@ -3,17 +3,21 @@
 #include"BoardModel.hpp"
 #include"BoardView.hpp"
 
-class IBoardController {
-public:
+namespace TicTacToe::MVC{
 
-	IBoardController(BoardView& view, BoardModel& model) :mView(view), mModel(model) {
+	class IBoardController {
+	public:
 
-	}
+		IBoardController(BoardView& view, BoardModel& model) :mView(view), mModel(model) {
 
-	virtual ~IBoardController() = default;
+		}
 
-	virtual void EventController(const sf::Event& event) = 0;
-protected:
-	BoardView& mView;
-	BoardModel& mModel;
-};
+		virtual ~IBoardController() = default;
+
+		virtual void EventController(const sf::Event& event) = 0;
+	protected:
+		BoardView& mView;
+		BoardModel& mModel;
+	};
+
+}

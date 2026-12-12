@@ -7,16 +7,16 @@ int main() {
 	sf::RenderWindow window{ sf::VideoMode(800,400),"TicTacToe",sf::Style::Close };
 	window.setFramerateLimit(60);
 
-	StateManager manager;
+	TicTacToe::State::StateManager manager;
 	TicTacToe::ResourceManager rsManager;
 
-	StateArguments stateArguments {
+	TicTacToe::State::StateArguments stateArguments {
 		window,
 		manager,
 		rsManager
 	};
 
-	manager.PushState(std::make_unique<MenuState>(stateArguments));
+	manager.PushState(std::make_unique<TicTacToe::State::MenuState>(stateArguments));
 
 	while (window.isOpen()) {
 		sf::Event event;

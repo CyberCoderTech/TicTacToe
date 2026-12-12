@@ -4,31 +4,35 @@
 #include"mvc/PlayerController.hpp"
 #include"mvc/AIController.hpp"
 
-GameState::GameState(StateArguments& argState,PlayerType typeUser):IState(argState),view(argState.window,argState.resourceManager.getFont("Roboto-Black.ttf"))
-{
-	if (typeUser == PlayerType::Human) {
-		controller = std::make_unique<PlayerController>(view, model);
-	}
-	else if (typeUser == PlayerType::AI) {
-		controller = std::make_unique<AIController>(view, model);
-	}
-}
+namespace TicTacToe::State{
 
-void GameState::HandleEvent(sf::Event& event)
-{
-	if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
-		statArg.stateManager.PopState();
+	GameState::GameState(StateArguments& argState,PlayerType typeUser):IState(argState),view(argState.window,argState.resourceManager.getFont("Roboto-Black.ttf"))
+	{
+		if (typeUser == PlayerType::Human) {
+			controller = std::make_unique<MVC::PlayerController>(view, model);
+		}
+		else if (typeUser == PlayerType::AI) {
+			controller = std::make_unique<MVC::AIController>(view, model);
+		}
 	}
-	else {
-		controller->EventController(event);
+
+	void GameState::HandleEvent(sf::Event& event)
+	{
+		if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
+			statArg.stateManager.PopState();
+		}
+		else {
+			controller->EventController(event);
+		}
 	}
-}
 
-void GameState::Update(sf::Time dt)
-{
-}
+	void GameState::Update(sf::Time dt)
+	{
+	}
 
-void GameState::DrawState()
-{
-	view.draw(model.getBoard());
+	void GameState::DrawState()
+	{
+		view.draw(model.getBoard());
+	}
+
 }

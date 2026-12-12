@@ -4,31 +4,35 @@
 
 #include"BoardModel.hpp"
 
-constexpr int BASE_WIDTH_WINDOW = 640;
-constexpr int BASE_HEIGHT_WINDOW = 320;
-constexpr int BASE_FONT_SIZE = 30;
+namespace TicTacToe::MVC{
 
-class BoardView {
-public:
-	BoardView(sf::RenderWindow&,const sf::Font&);
-	~BoardView() = default;
+	constexpr int BASE_WIDTH_WINDOW = 640;
+	constexpr int BASE_HEIGHT_WINDOW = 320;
+	constexpr int BASE_FONT_SIZE = 30;
 
-	void updateSize(const int newWidth, const int newHeight);
+	class BoardView {
+	public:
+		BoardView(sf::RenderWindow&,const sf::Font&);
+		~BoardView() = default;
 
-	sf::Vector2i getBoardCoordinates(const sf::Vector2f mousePos);
-	void updateStatusDisplay(std::variant<CellState, GameResult> player);
+		void updateSize(const int newWidth, const int newHeight);
 
-	void draw(std::span<const CellState> board);
-private:
-	sf::RenderWindow& window;
+		sf::Vector2i getBoardCoordinates(const sf::Vector2f mousePos);
+		void updateStatusDisplay(std::variant<CellState, GameResult> player);
 
-	sf::RectangleShape topRectangle;
-	std::array<sf::Vertex, 2> separateLine;
-	sf::FloatRect areaBoard;
+		void draw(std::span<const CellState> board);
+	private:
+		sf::RenderWindow& window;
 
-	sf::Text text;
-	sf::Text resetGame;
-	sf::Text backToMenu;
+		sf::RectangleShape topRectangle;
+		std::array<sf::Vertex, 2> separateLine;
+		sf::FloatRect areaBoard;
 
-	void drawGrid();
-};
+		sf::Text text;
+		sf::Text resetGame;
+		sf::Text backToMenu;
+
+		void drawGrid();
+	};
+
+}

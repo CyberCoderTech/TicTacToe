@@ -6,25 +6,28 @@
 
 #include"IState.hpp"
 
-class StateManager
-{
-public:
-	StateManager() = default;
+namespace TicTacToe::State{
 
-	StateManager(const StateManager&) = delete;
-	StateManager& operator=(const StateManager&) = delete;
+	class StateManager
+	{
+	public:
+		StateManager() = default;
 
-	void PushState(std::unique_ptr<IState> state);
-	void PopState();
+		StateManager(const StateManager&) = delete;
+		StateManager& operator=(const StateManager&) = delete;
 
-	void Event(sf::Event& event);
-	void Update(sf::Time dt);
-	void Draw();
+		void PushState(std::unique_ptr<IState> state);
+		void PopState();
 
-private:
-	std::stack<std::unique_ptr<IState>> stackState;
+		void Event(sf::Event& event);
+		void Update(sf::Time dt);
+		void Draw();
 
-	std::optional<std::reference_wrapper<IState>> GetCurrentState()const;
+	private:
+		std::stack<std::unique_ptr<IState>> stackState;
 
-};
+		std::optional<std::reference_wrapper<IState>> GetCurrentState()const;
 
+	};
+
+}

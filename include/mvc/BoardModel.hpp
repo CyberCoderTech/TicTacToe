@@ -5,38 +5,42 @@
 #include<variant>
 #include<optional>
 
-enum class CellState {
-	None,
-	X,
-	O
-};
+namespace TicTacToe::MVC{
 
-enum class GameResult {
-	WinX,
-	WinO,
-	Draw
-};
+	enum class CellState {
+		None,
+		X,
+		O
+	};
 
-class BoardModel {
-public:
-	BoardModel();
-	~BoardModel() = default;
+	enum class GameResult {
+		WinX,
+		WinO,
+		Draw
+	};
 
-	void makeMove(int row, int col);
+	class BoardModel {
+	public:
+		BoardModel();
+		~BoardModel() = default;
 
-	void resetGame();
+		void makeMove(int row, int col);
 
-	std::variant<CellState, GameResult> getCurrentPlayer();
+		void resetGame();
 
-	std::span<const CellState> getBoard()const;
+		std::variant<CellState, GameResult> getCurrentPlayer();
+
+		std::span<const CellState> getBoard()const;
 
 
-private:
-	std::array<CellState, 9> mBoard;
-	CellState currentPlayer;
-	bool isFinishGame;
+	private:
+		std::array<CellState, 9> mBoard;
+		CellState currentPlayer;
+		bool isFinishGame;
 
-	std::optional<GameResult> currentGameResult();
-	CellState getValue(int row, int col)const;
+		std::optional<GameResult> currentGameResult();
+		CellState getValue(int row, int col)const;
 
-};
+	};
+
+}

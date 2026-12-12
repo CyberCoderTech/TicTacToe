@@ -3,27 +3,32 @@
 #include<SFML/Graphics.hpp>
 #include"ResourceManager.hpp"
 
-class StateManager;
 
-struct StateArguments {
-	sf::RenderWindow& window;
-	StateManager& stateManager;
-	TicTacToe::ResourceManager& resourceManager;
-};
+namespace TicTacToe::State{
 
-class IState {
-public:
+	class StateManager;
 
-	virtual ~IState() = default;
-	virtual void HandleEvent(sf::Event& event) = 0;
-	virtual void Update(sf::Time dt)=0;
-	virtual void DrawState() = 0;
+	struct StateArguments {
+		sf::RenderWindow& window;
+		StateManager& stateManager;
+		TicTacToe::ResourceManager& resourceManager;
+	};
 
-protected:
-	IState(StateArguments& argState) :statArg{ argState } {
+	class IState {
+	public:
 
-	}
+		virtual ~IState() = default;
+		virtual void HandleEvent(sf::Event& event) = 0;
+		virtual void Update(sf::Time dt)=0;
+		virtual void DrawState() = 0;
 
-	StateArguments& statArg;
+	protected:
+		IState(StateArguments& argState) :statArg{ argState } {
 
-};
+		}
+
+		StateArguments& statArg;
+
+	};
+
+}

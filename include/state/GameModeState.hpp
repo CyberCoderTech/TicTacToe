@@ -3,19 +3,23 @@
 #include"IState.hpp"
 #include"ui/Button.hpp"
 
-class GameModeState : public IState {
-public:
+namespace TicTacToe::State{
 
-	GameModeState(StateArguments& argState);
+	class GameModeState : public IState {
+	public:
 
-	~GameModeState() = default;
+		GameModeState(StateArguments& argState);
 
-	void HandleEvent(sf::Event& event) override;
+		~GameModeState() = default;
 
-	void Update(sf::Time dt) override;
+		void HandleEvent(sf::Event& event) override;
 
-	void DrawState() override;
+		void Update(sf::Time dt) override;
 
-private:
-	Button userVsUser, userVsAi, ReturnMenu;
-};
+		void DrawState() override;
+
+	private:
+		Button userVsUser, userVsAi, ReturnMenu;
+	};
+
+}
