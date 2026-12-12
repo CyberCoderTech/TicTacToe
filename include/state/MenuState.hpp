@@ -16,7 +16,7 @@ namespace TicTacToe::State{
 		void DrawState() override;
 
 	private:
-		Button exit, runGame;
+		UI::Button exit, runGame;
 	};
 
 }

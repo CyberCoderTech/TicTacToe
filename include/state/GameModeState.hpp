@@ -19,7 +19,7 @@ namespace TicTacToe::State{
 		void DrawState() override;
 
 	private:
-		Button userVsUser, userVsAi, ReturnMenu;
+		UI::Button  userVsUser, userVsAi, ReturnMenu;
 	};
 
 }
