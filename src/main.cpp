@@ -8,11 +8,9 @@ int main() {
 	window.setFramerateLimit(60);
 
 	sf::Image iconWindow;
-	if(!iconWindow.loadFromFile("iconGame.png")){
-		return -1;
+	if(iconWindow.loadFromFile("iconGame.png")){
+		window.setIcon(iconWindow.getSize().x,iconWindow.getSize().y,iconWindow.getPixelsPtr());
 	}
-
-	window.setIcon(iconWindow.getSize().x,iconWindow.getSize().y,iconWindow.getPixelsPtr());
 
 	TicTacToe::State::StateManager manager;
 	TicTacToe::ResourceManager rsManager;
