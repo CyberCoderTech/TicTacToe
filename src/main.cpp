@@ -7,6 +7,13 @@ int main() {
 	sf::RenderWindow window{ sf::VideoMode(800,400),"TicTacToe",sf::Style::Close };
 	window.setFramerateLimit(60);
 
+	sf::Image iconWindow;
+	if(!iconWindow.loadFromFile("iconGame.png")){
+		return -1;
+	}
+
+	window.setIcon(iconWindow.getSize().x,iconWindow.getSize().y,iconWindow.getPixelsPtr());
+
 	TicTacToe::State::StateManager manager;
 	TicTacToe::ResourceManager rsManager;
 
