@@ -34,7 +34,14 @@ add_custom_command(
             "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
 )
 
-# --- SEKCJA TESTÓW JEDNOSTKOWYCH ---
+add_custom_command(
+    TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/images/iconGame.png"
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>"   
+)
+
+# --- UNIT TESTING SECTION ---
 enable_testing()
 find_package(Catch2 REQUIRED)
 
